@@ -6,22 +6,6 @@ Originally built for Tokyo; now works for every Indian city with no hard-coded s
 
 ---
 
-## What changed from the Tokyo version
-
-| Before (Tokyo) | Now |
-|---|---|
-| 3 hard-coded Tokyo stations + 1 NOAA station | Any city: pick from 17 presets or search by name (e.g. "Nashik") |
-| PM2.5 only; CO₂ invented with random noise | Real PM2.5, PM10, NO₂, O₃ from Open-Meteo (no key needed) |
-| Humidity guessed from rainfall; NOAA temp divided by 10 by mistake | Real temperature and humidity from Open-Meteo |
-| Western seasons (spring/summer/autumn) | Indian seasons (IMD): winter, summer, monsoon, post-monsoon |
-| Labels by percentile, so ⅓ of data is always "High" | Labels from India's CPCB AQI with fixed cut-offs |
-| Scaler applied to whichever model won (breaks if a tree model wins) | Each model is a scikit-learn Pipeline with its own preprocessing |
-| Dashboard logged a row on every click | One log row per city per hour |
-| Current risk only | Current risk + 48-hour forecast + best time to go outside |
-| — | India overview: all cities ranked on one map |
-| — | Optional OpenAQ key finds real CPCB stations within 25 km automatically |
-
----
 
 ## How it works
 
@@ -69,10 +53,9 @@ app.py             Streamlit dashboard
 ## Setup and run
 
 1. `pip install -r requirements.txt`
-2. (Optional) copy `.env.example` to `.env` and add a free OpenAQ key for ground-station data
-3. `python generate_data.py`
-4. `python train.py`
-5. `streamlit run app.py`
+2. `python generate_data.py`
+3. `python train.py`
+4. `streamlit run app.py`
 
 Other commands:
 
